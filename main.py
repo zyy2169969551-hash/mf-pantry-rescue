@@ -1,24 +1,31 @@
-"""Midnight Pantry Rescue Recipe Cards — entry for make.fun.
+"""Midnight pantry rescue recipe card."""
 
-Writes the entry to output/entry.txt and prints it.
-"""
-
-import os
-
-ENTRY = """Midnight Garlic-Chili Noodles (serves 1, 10 minutes)
-Ingredients: 80g spaghetti; 2 tbsp olive oil; 3 garlic cloves, sliced; 1 tsp chili flakes; 1 tbsp soy sauce; 1 tsp honey; 1 tbsp peanut butter; 60ml hot pasta water; 1 tsp rice vinegar; black pepper.
+ENTRY = """MIDNIGHT PANTRY RESCUE: CRISPY CHICKPEA NOODLES
+Ingredients: 1 pack instant noodles, 1/2 can chickpeas (drained), 1 tbsp oil, 1 tsp soy sauce, 1/2 tsp chili flakes, 1 tsp sugar, handful frozen peas, squeeze of lemon.
 Method:
-1. Boil spaghetti in well-salted water until 1 minute shy of done; reserve pasta water.
-2. Meanwhile warm oil on low, add garlic and chili, and cook 2 minutes until pale gold, never brown.
-3. Whisk soy, honey, peanut butter, vinegar, and pasta water into a glossy sauce.
-4. Drain noodles into the pan, pour in sauce, toss 1 minute over medium heat until it clings.
-Pro tip: finish with a fried egg or frozen peas straight from the freezer; the hot noodles thaw them while you toss."""
+1. Boil noodles 2 minutes in 400ml water; keep 100ml noodle water, drain.
+2. Fry chickpeas in oil 4 minutes until crisp at the edges; add peas for 1 minute.
+3. Add noodles, soy sauce, sugar, chili and noodle water; toss 60 seconds until glossy.
+4. Finish with lemon. Eat straight from the pan, standing up, like a raccoon with standards.
+Pro tip: smash a few chickpeas into the sauce—it turns starchy water into a creamy coating with zero cream."""
+
+
+def validate(entry: str) -> str:
+    if not 600 <= len(entry) <= 950:
+        raise SystemExit(f"card must be 600-950 chars, got {len(entry)}")
+    for section in ("Ingredients:", "Method:", "Pro tip:"):
+        if section not in entry:
+            raise SystemExit(f"missing section: {section}")
+    return entry
 
 
 def main() -> None:
-    os.makedirs("output", exist_ok=True)
-    with open("output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    import os
+    from pathlib import Path
+
+    out = Path(os.getenv("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(validate(ENTRY) + "\n", encoding="utf-8")
     print(ENTRY)
 
 
